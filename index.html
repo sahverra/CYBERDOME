@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b12">
+    <title>CYBERDOME — Advanced Cybersecurity Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg: #090b12;
+            --panel: #10131e;
+            --panel2: #141827;
+            --line: rgba(255, 255, 255, .09);
+            --muted: #9ba2b4;
+            --white: #f7f8fc;
+            --red: #f21d50;
+            --pink: #ff3c77;
+            --orange: #ff713b;
+            --cyan: #46d9ff;
+            --green: #35d69a;
+            --font: 'DM Sans', sans-serif;
+            --head: 'Space Grotesk', sans-serif
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font);
+            overflow-x: hidden
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+            background-size: 68px 68px;
+            mask-image: linear-gradient(to bottom, black, transparent 90%)
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .container {
+            width: min(1320px, calc(100% - 56px));
+            margin: auto
+        }
+
+        .top-glow {
+            position: absolute;
+            width: 650px;
+            height: 500px;
+            top: -210px;
+            left: 35%;
+            background: rgba(215, 15, 69, .15);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: -1
+        }
+
+        header {
+            height: 88px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 11, 18, .86);
+            backdrop-filter: blur(18px)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font: 700 27px var(--head);
+            letter-spacing: -1.2px;
+            white-space: nowrap
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #ff3e70, #b90038);
+            box-shadow: 0 0 25px #f21d5044;
+            font-size: 20px
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+            color: #d9dbe4;
+            font-size: 15px
+        }
+
+        .nav-links a {
+            transition: .25s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--pink)
+        }
+
+        .nav-cta,
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(110deg, #f21d50, #d80c43);
+            color: white;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 16px 23px;
+            font-weight: 700;
+            transition: .3s;
+            box-shadow: 0 10px 30px #e5144a25
+        }
+
+        .nav-cta:hover,
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px #e5144a50
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 23px
+        }
+
+        .hero {
+            position: relative;
+            padding: 95px 0 40px;
+            min-height: 690px;
+            overflow: hidden
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            right: -190px;
+            top: 80px;
+            width: 650px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(230, 18, 77, .17), transparent 68%);
+            z-index: -1
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.03fr .97fr;
+            align-items: center;
+            gap: 30px
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--pink);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid #f21d505c;
+            padding: 10px 15px;
+            position: relative;
+            background: #f21d500b
+        }
+
+        .eyebrow:before,
+        .eyebrow:after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--pink);
+            border-style: solid
+        }
+
+        .eyebrow:before {
+            left: -1px;
+            top: -1px;
+            border-width: 2px 0 0 2px
+        }
+
+        .eyebrow:after {
+            right: -1px;
+            bottom: -1px;
+            border-width: 0 2px 2px 0
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--head);
+            letter-spacing: -1.8px
+        }
+
+        h1 {
+            font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.09;
+            margin: 25px 0 22px;
+            max-width: 720px
+        }
+
+        h1 span,
+        .gradient-text {
+            background: linear-gradient(95deg, #ff8a32 0%, #f52c62 48%, #ff315e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .rotating-phrase {
+            display: inline-block;
+            white-space: nowrap;
+            transition: opacity .45s ease, transform .45s ease
+        }
+
+        .rotating-phrase.is-hidden {
+            opacity: 0;
+            transform: translateX(16px)
+        }
+
+        .rotating-phrase.is-entering {
+            opacity: 0;
+            transform: translateX(-16px)
+        }
+
+        .hero-copy {
+            font-size: 18px;
+            line-height: 1.75;
+            color: #aeb4c3;
+            max-width: 680px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            margin: 34px 0 32px;
+            flex-wrap: wrap
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 23px;
+            border: 1px solid #343847;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .3s
+        }
+
+        .btn-outline:hover {
+            border-color: var(--pink);
+            background: #f21d500e;
+            transform: translateY(-3px)
+        }
+
+        .hero-points {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            color: #b8bdca;
+            font-size: 14px
+        }
+
+        .hero-points i {
+            color: var(--pink);
+            margin-right: 8px
+        }
+
+        .dashboard-wrap {
+            position: relative
+        }
+
+        .dashboard-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #363a4b;
+            border-radius: 20px;
+            box-shadow: 0 30px 90px #0009, 0 0 55px #ed164522
+        }
+
+        .dashboard {
+            background: linear-gradient(145deg, #171c2a, #0d111b 65%);
+            border: 1px solid #363a4b;
+            border-radius: 23px;
+            padding: 17px;
+            box-shadow: 0 30px 90px #0009, 0 0 55px #ed164522;
+            transform: rotateY(-5deg) rotateX(2deg);
+            position: relative;
+            overflow: hidden
+        }
+
+        .dashboard:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, #ffffff08, transparent 35%);
+            pointer-events: none
+        }
+
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 5px 17px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px
+        }
+
+        .live {
+            color: #ff527b;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .live i {
+            font-size: 8px;
+            animation: pulse 1.5s infinite
+        }
+
+        .dash-date {
+            color: #838b9e;
+            font-size: 11px
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 17px 0
+        }
+
+        .metric {
+            background: #ffffff06;
+            border: 1px solid #ffffff0b;
+            border-radius: 11px;
+            padding: 13px
+        }
+
+        .metric small {
+            color: #9299aa;
+            font-size: 11px
+        }
+
+        .metric strong {
+            display: block;
+            font: 700 25px var(--head);
+            margin: 6px 0
+        }
+
+        .metric em {
+            font-size: 10px;
+            color: var(--green);
+            font-style: normal
+        }
+
+        .dash-main {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 11px
+        }
+
+        .dash-card {
+            background: #0b101b;
+            border: 1px solid #ffffff12;
+            border-radius: 13px;
+            padding: 14px;
+            min-height: 220px
+        }
+
+        .dash-label {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .dash-label span {
+            color: #7f8799;
+            font-size: 10px;
+            font-weight: 500
+        }
+
+        .map-visual {
+            height: 155px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: radial-gradient(ellipse at center, #16253a, #0b101b 70%)
+        }
+
+        .map-visual:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(30deg, transparent 48%, #28374a 49%, transparent 50%), linear-gradient(150deg, transparent 48%, #28374a 49%, transparent 50%);
+            background-size: 55px 38px;
+            opacity: .45
+        }
+
+        .map-grid {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 25% 40%, #34425b 0 1px, transparent 2px), radial-gradient(ellipse at 70% 25%, #34425b 0 1px, transparent 2px);
+            background-size: 24px 22px;
+            opacity: .6
+        }
+
+        .node {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ff315e;
+            box-shadow: 0 0 0 5px #ff315e30, 0 0 18px #ff315e;
+            animation: pulse 2s infinite
+        }
+
+        .n1 {
+            left: 23%;
+            top: 36%
+        }
+
+        .n2 {
+            left: 49%;
+            top: 22%;
+            animation-delay: .4s
+        }
+
+        .n3 {
+            left: 69%;
+            top: 57%;
+            animation-delay: .8s
+        }
+
+        .n4 {
+            left: 38%;
+            top: 73%;
+            animation-delay: 1.2s
+        }
+
+        .n5 {
+            left: 83%;
+            top: 28%;
+            animation-delay: .7s
+        }
+
+        .route {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff315e, transparent);
+            transform-origin: left;
+            opacity: .75
+        }
+
+        .r1 {
+            width: 34%;
+            left: 24%;
+            top: 39%;
+            transform: rotate(-18deg)
+        }
+
+        .r2 {
+            width: 38%;
+            left: 49%;
+            top: 26%;
+            transform: rotate(42deg)
+        }
+
+        .r3 {
+            width: 34%;
+            left: 39%;
+            top: 75%;
+            transform: rotate(-24deg)
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 14px
+        }
+
+        .activity {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 11px
+        }
+
+        .activity-icon {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #f21d501c;
+            color: #ff4c76
+        }
+
+        .activity:nth-child(2) .activity-icon {
+            background: #ff8a321b;
+            color: #ff9a54
+        }
+
+        .activity:nth-child(3) .activity-icon {
+            background: #f5c5421b;
+            color: #f5c542
+        }
+
+        .activity:nth-child(4) .activity-icon {
+            background: #35d69a1b;
+            color: #35d69a
+        }
+
+        .activity b {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 3px
+        }
+
+        .activity small {
+            color: #80889b;
+            font-size: 9px
+        }
+
+        .dash-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 11px
+        }
+
+        .dash-mini {
+            padding: 12px;
+            background: #ffffff06;
+            border: 1px solid #ffffff0c;
+            border-radius: 10px;
+            font-size: 10px;
+            color: #9299aa
+        }
+
+        .dash-mini b {
+            display: block;
+            font: 700 18px var(--head);
+            color: white;
+            margin-top: 5px
+        }
+
+        .float-tag {
+            position: absolute;
+            z-index: 2;
+            background: #111725;
+            border: 1px solid #3a3040;
+            border-radius: 12px;
+            padding: 12px 15px;
+            box-shadow: 0 12px 35px #0008;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 4s ease-in-out infinite
+        }
+
+        .float-tag i {
+            color: var(--pink);
+            font-size: 18px
+        }
+
+        .tag-one {
+            top: 11%;
+            left: -8%
+        }
+
+        .tag-two {
+            bottom: 13%;
+            right: -6%;
+            animation-delay: 1s
+        }
+
+        .stats {
+            position: relative;
+            margin-top: 25px;
+            border: 1px solid #3a2634;
+            border-radius: 17px;
+            background: linear-gradient(100deg, #11131d, #17101b, #11131d);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 23px 10px;
+            overflow: hidden
+        }
+
+        .stats:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(var(--pink), var(--orange))
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border-right: 1px solid #ffffff20
+        }
+
+        .stat:last-child {
+            border: 0
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            color: var(--pink)
+        }
+
+        .stat strong {
+            display: block;
+            font: 700 27px var(--head)
+        }
+
+        .stat small {
+            color: #9299aa;
+            font-size: 12px
+        }
+
+        section {
+            padding: 105px 0
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 45px
+        }
+
+        .section-head h2 {
+            font-size: clamp(34px, 4vw, 52px);
+            line-height: 1.13;
+            margin-top: 18px
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 430px;
+            line-height: 1.75
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center
+        }
+
+        .about-visual {
+            min-height: 440px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 43%, #452035 0, #171522 36%, #0d111b 72%);
+            border: 1px solid #ffffff18;
+            display: grid;
+            place-items: center
+        }
+
+        .orbit {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid #f21d5050;
+            border-radius: 50%;
+            transform: rotate(-25deg) scaleY(.45);
+            box-shadow: 0 0 40px #f21d5015
+        }
+
+        .orbit.two {
+            width: 430px;
+            height: 430px;
+            transform: rotate(55deg) scaleY(.4);
+            border-color: #ff713b50
+        }
+
+        .shield {
+            width: 175px;
+            height: 205px;
+            clip-path: polygon(50% 0, 94% 17%, 88% 67%, 50% 100%, 12% 67%, 6% 17%);
+            background: linear-gradient(145deg, #ff4c7d, #b50d40 50%, #26152a);
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 0 35px #f21d50);
+            position: relative
+        }
+
+        .shield:after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            clip-path: inherit;
+            background: linear-gradient(145deg, #251323, #111827)
+        }
+
+        .shield i {
+            font-size: 68px;
+            color: #ff6a8d;
+            z-index: 1;
+            text-shadow: 0 0 22px #ff2e65
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 85%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff4d7d, transparent);
+            box-shadow: 0 0 20px #ff2b64;
+            animation: scan 4s ease-in-out infinite;
+            z-index: 3
+        }
+
+        .visual-caption {
+            position: absolute;
+            bottom: 22px;
+            left: 24px;
+            right: 24px;
+            display: flex;
+            justify-content: space-between;
+            color: #aab1c1;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .about-content h2 {
+            font-size: clamp(34px, 4vw, 51px);
+            line-height: 1.12;
+            margin: 17px 0
+        }
+
+        .about-content>p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 25px
+        }
+
+        .check-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 25px 0 32px
+        }
+
+        .check-list span {
+            font-size: 14px;
+            color: #d8dce6
+        }
+
+        .check-list i {
+            color: var(--pink);
+            margin-right: 9px
+        }
+
+        .services {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden
+        }
+
+        .services-background-video {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .42;
+            pointer-events: none
+        }
+
+        .services:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(9, 11, 18, .9), rgba(9, 11, 18, .62) 45%, rgba(9, 11, 18, 0.532));
+            pointer-events: none
+        }
+
+        .services>.container {
+            position: relative;
+            z-index: 2
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, rgba(23, 27, 41, .82), rgba(16, 19, 29, .82));
+            border: 1px solid #ffffff12;
+            border-radius: 15px;
+            padding: 27px 23px;
+            min-height: 245px;
+            position: relative;
+            overflow: hidden;
+            transition: .35s
+        }
+
+        .service-card:before {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            right: -80px;
+            top: -80px;
+            background: #f21d501c;
+            filter: blur(15px);
+            transition: .35s
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #f21d5070;
+            box-shadow: 0 20px 45px #0005
+        }
+
+        .service-card:hover:before {
+            transform: scale(1.6)
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #f21d501b;
+            color: #ff527b;
+            font-size: 20px;
+            margin-bottom: 27px
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            letter-spacing: -.5px;
+            margin-bottom: 12px
+        }
+
+        .service-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #969daf
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ff527b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 20px
+        }
+
+        .threat-section {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .threat-copy h2 {
+            font-size: clamp(35px, 4vw, 52px);
+            line-height: 1.1;
+            margin: 18px 0
+        }
+
+        .threat-copy p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 25px
+        }
+
+        .solutions {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .solution {
+            padding: 30px;
+            border: 1px solid #ffffff15;
+            border-radius: 15px;
+            background: #111520;
+            position: relative;
+            min-height: 190px
+        }
+
+        .solution-num {
+            font: 700 13px var(--head);
+            color: var(--pink);
+            letter-spacing: 1px
+        }
+
+        .solution h3 {
+            font-size: 22px;
+            margin: 20px 0 10px
+        }
+
+        .solution p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .industries {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .industry-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .industry {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #111520;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: .3s
+        }
+
+        .industry:hover {
+            border-color: #f21d5070;
+            transform: translateX(5px)
+        }
+
+        .industry i {
+            color: var(--pink);
+            font-size: 19px;
+            width: 25px
+        }
+
+        .industry span {
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .cta {
+            padding: 0 0 100px
+        }
+
+        .cta-box {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ff35634d;
+            border-radius: 22px;
+            padding: 65px 55px;
+            background: radial-gradient(ellipse at 85% 50%, #70162f66, transparent 45%), linear-gradient(110deg, #17121e, #10131d);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px
+        }
+
+        .cta-box:after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid #f21d5035;
+            border-radius: 50%;
+            right: 17%;
+            top: -150px;
+            box-shadow: 0 0 0 35px #f21d5008, 0 0 0 70px #f21d5005
+        }
+
+        .cta-box h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.15;
+            max-width: 650px;
+            margin: 15px 0
+        }
+
+        .cta-box p {
+            color: #aeb4c3;
+            line-height: 1.7
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 60px 0 25px;
+            background: #080a10
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 45px
+        }
+
+        .footer-about p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 300px;
+            margin: 18px 0
+        }
+
+        .socials {
+            display: flex;
+            gap: 9px
+        }
+
+        .socials a {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #b8bdc9;
+            transition: .25s
+        }
+
+        .socials a:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: white
+        }
+
+        .footer-col h4 {
+            font: 600 16px var(--head);
+            margin-bottom: 20px
+        }
+
+        .footer-col a {
+            display: block;
+            color: #9ba2b4;
+            font-size: 13px;
+            margin: 13px 0;
+            transition: .2s
+        }
+
+        .footer-col a:hover {
+            color: var(--pink)
+        }
+
+        .newsletter {
+            display: flex;
+            border: 1px solid #353b4b;
+            border-radius: 9px;
+            padding: 5px;
+            margin-top: 16px
+        }
+
+        .newsletter input {
+            background: none;
+            border: 0;
+            outline: 0;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            min-width: 0
+        }
+
+        .newsletter button {
+            border: 0;
+            border-radius: 6px;
+            background: var(--red);
+            color: white;
+            width: 42px
+        }
+
+        .copyright {
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #727b8e;
+            font-size: 12px;
+            gap: 15px
+        }
+
+        .back-top {
+            position: fixed;
+            right: 23px;
+            bottom: 23px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--red);
+            color: white;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s
+        }
+
+        .back-top.show {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateX(-24px);
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .reveal,
+            .rotating-phrase {
+                transition: none
+            }
+
+            .services-background-video {
+                display: none
+            }
+
+            .services {
+                background: linear-gradient(rgba(9, 11, 18, .75), rgba(9, 11, 18, .9)),
+                    url("assets/cyberdome-security-visual.jpg") center / cover no-repeat
+            }
+
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .55;
+                transform: scale(.82)
+            }
+        }
+
+        @keyframes scan {
+
+            0%,
+            100% {
+                top: 20%;
+                opacity: 0
+            }
+
+            20%,
+            80% {
+                opacity: 1
+            }
+
+            50% {
+                top: 78%
+            }
+        }
+
+        @keyframes grow {
+            from {
+                width: 0
+            }
+
+            to {
+                width: var(--w)
+            }
+        }
+
+        .about-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .48;
+            mix-blend-mode: screen;
+            filter: saturate(1.15)
+        }
+
+        .about-visual:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #090b12a8, #090b1240), linear-gradient(0deg, #090b12a8, transparent 65%);
+            pointer-events: none
+        }
+
+        .about-visual>*:not(.about-photo) {
+            z-index: 1
+        }
+
+        .video-section {
+            padding-top: 45px
+        }
+
+        .video-feature {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 42px;
+            align-items: center;
+            border: 1px solid #ffffff16;
+            border-radius: 22px;
+            padding: 22px;
+            background: linear-gradient(125deg, #121522, #0c101a);
+            box-shadow: 0 25px 70px #0006
+        }
+
+        .video-copy h2 {
+            font-size: clamp(32px, 3.7vw, 48px);
+            line-height: 1.12;
+            margin: 18px 0
+        }
+
+        .video-copy p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 25px
+        }
+
+        .video-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid #f21d5055;
+            background: #080b13;
+            min-height: 300px
+        }
+
+        .video-frame video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            max-height: 440px;
+            object-fit: cover;
+            background: #080b13
+        }
+
+        .insight-image {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+            justify-self: center;
+            overflow: hidden;
+            border: 1px solid #ffffff16;
+            border-radius: 18px;
+            background: #101522;
+            box-shadow: 0 25px 70px #0005
+        }
+
+        .insight-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%
+        }
+
+        .insight-image span {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            padding: 9px 12px;
+            border: 1px solid #ffffff20;
+            border-radius: 8px;
+            background: #090b12d9;
+            color: #e9ebf2;
+            font-size: 12px
+        }
+
+        @media(max-width:850px) {
+            .video-feature {
+                grid-template-columns: 1fr;
+                padding: 17px
+            }
+
+            .video-frame,
+            .video-frame video {
+                min-height: 230px
+            }
+        }
+
+        @media(max-width:1100px) {
+            .top-glow {
+                width: min(520px, calc(100vw - 32px));
+                left: 50%;
+                transform: translateX(-50%)
+            }
+
+            .nav-links {
+                gap: 17px
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.2fr 1fr 1fr
+            }
+
+            .footer-col:last-child {
+                grid-column: 2/4
+            }
+        }
+
+        @media(max-width:850px) {
+            header {
+                height: 76px
+            }
+
+            .container {
+                width: min(100% - 36px, 700px)
+            }
+
+            .menu-btn {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                padding: 22px 25px 28px;
+                background: #0d1019;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px
+            }
+
+            .nav-links.open {
+                display: flex
+            }
+
+            .hero {
+                padding-top: 65px
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero-copy {
+                max-width: 650px
+            }
+
+            .dashboard-wrap {
+                max-width: 650px;
+                margin: 25px auto 0;
+                width: 100%
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px
+            }
+
+            .stat:nth-child(2) {
+                border: 0
+            }
+
+            .about-grid,
+            .threat-section,
+            .industries {
+                grid-template-columns: 1fr;
+                gap: 35px
+            }
+
+            .about-visual {
+                min-height: 380px
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .cta-box {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 45px 32px
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .footer-col:last-child {
+                grid-column: auto
+            }
+        }
+
+        @media(max-width:560px) {
+            .container {
+                width: calc(100% - 32px)
+            }
+
+            .brand {
+                font-size: 22px
+            }
+
+            .brand-mark {
+                width: 38px;
+                height: 38px
+            }
+
+            .hero {
+                padding-top: 48px
+            }
+
+            .eyebrow {
+                font-size: 11px
+            }
+
+            h1 {
+                font-size: clamp(20px, 7.8vw, 31px);
+                letter-spacing: -1.5px
+            }
+
+            .hero-copy {
+                font-size: 15px
+            }
+
+            .hero-actions {
+                gap: 10px
+            }
+
+            .btn,
+            .btn-outline {
+                padding: 14px 17px;
+                font-size: 13px
+            }
+
+            .hero-points {
+                gap: 13px;
+                font-size: 12px
+            }
+
+            .dashboard {
+                padding: 11px;
+                border-radius: 16px;
+                transform: none
+            }
+
+            .metric {
+                padding: 9px
+            }
+
+            .metric strong {
+                font-size: 20px
+            }
+
+            .dash-main {
+                grid-template-columns: 1fr
+            }
+
+            .dash-card {
+                min-height: auto
+            }
+
+            .activity-list {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .dash-bottom {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .float-tag {
+                font-size: 10px;
+                padding: 9px
+            }
+
+            .tag-one {
+                left: -2%;
+                top: -5%
+            }
+
+            .tag-two {
+                right: -2%;
+                bottom: -7%
+            }
+
+            .stats {
+                padding: 18px 5px;
+                gap: 16px
+            }
+
+            .stat {
+                gap: 9px
+            }
+
+            .stat-icon {
+                font-size: 20px
+            }
+
+            .stat strong {
+                font-size: 21px
+            }
+
+            .stat small {
+                font-size: 10px
+            }
+
+            .stat:nth-child(odd) {
+                border-right: 1px solid #ffffff20
+            }
+
+            .stat:nth-child(even) {
+                border: 0
+            }
+
+            section {
+                padding: 75px 0
+            }
+
+            .about-visual {
+                min-height: 310px
+            }
+
+            .shield {
+                transform: scale(.8)
+            }
+
+            .check-list {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .service-grid,
+            .solution-grid {
+                grid-template-columns: 1fr
+            }
+
+            .service-card {
+                min-height: 210px
+            }
+
+            .industry-list {
+                grid-template-columns: 1fr
+            }
+
+            .cta-box {
+                padding: 35px 23px
+            }
+
+            footer {
+                padding: 42px 0 22px
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 28px 18px;
+                padding-bottom: 30px
+            }
+
+            .footer-about,
+            .footer-col:last-child {
+                grid-column: 1 / -1
+            }
+
+            .footer-about p {
+                margin: 14px 0 18px
+            }
+
+            .footer-col {
+                min-width: 0
+            }
+
+            .footer-col h4 {
+                margin-bottom: 12px
+            }
+
+            .footer-col a {
+                margin: 10px 0;
+                line-height: 1.45
+            }
+
+            .newsletter button {
+                flex: 0 0 42px;
+                min-height: 42px
+            }
+
+            .copyright {
+                flex-direction: column;
+                gap: 10px;
+                font-size: 11px
+            }
+
+            .dash-date {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-glow"></div>
+    <header>
+        <div class="container nav">
+            <a href="#home" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+                CYBERDOME</a>
+            <nav class="nav-links" id="navLinks">
+                <a class="active" href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#contact">Contact Us</a>
+            </nav>
+            <a href="#contact" class="nav-cta">Get Free Estimate <i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation"><i
+                    class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content reveal">
+                        <div class="eyebrow">NEXT-GENERATION CYBER DEFENSE</div>
+                        <h1>Building a <span class="rotating-phrase" id="rotatingPhrase">Safer Digital Future</span>
+                        <br>    for Every Business</h1>
+                        <p class="hero-copy">AI-powered detection and 24/7 monitoring keep your business secure.</p>
+                        <!-- <div class="hero-actions"><a href="#contact" class="btn">Request a Demo </a>
+                            <a href="#dashboard"class="btn-outline">View Dashboard </a></div>
+                         -->
+                    </div>
+                    <div class="dashboard-wrap reveal" id="dashboard">
+                        <img class="dashboard-image" src="https://i.pinimg.com/736x/d7/b5/08/d7b508615558373f09e50a5b63b3782f.jpg"
+                            alt="CyberDome live security dashboard with threat monitoring and system health">
+                    </div>
+                </div>
+                <div class="stats reveal">
+                    <div class="stat"><i class="fa-solid fa-shield-halved stat-icon"></i>
+                        <div><strong data-count="10">10M+</strong><small>Threats Blocked</small></div>
+                    </div>
+                    <div class="stat"><i class="fa-solid fa-bolt stat-icon"></i>
+                        <div><strong>99.9%</strong><small>Uptime Guarantee</small></div>
+                    </div>
+                    <div class="stat"><i class="fa-solid fa-users stat-icon"></i>
+                        <div><strong>150+</strong><small>Global Experts</small></div>
+                    </div>
+                    <div class="stat"><i class="fa-solid fa-globe stat-icon"></i>
+                        <div><strong>120+</strong><small>Countries Protected</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-visual reveal">
+                    <img class="about-photo" src="https://i.pinimg.com/736x/1f/de/91/1fde910d51df16a837114c7a748f17ec.jpg"
+                        alt="Cybersecurity operations and digital threat protection">
+                    <div class="orbit"></div>
+                    <div class="orbit two"></div>
+                    <div class="scan-line"></div>
+                    <div class="shield"><i class="fa-solid fa-lock"></i></div>
+                    
+                </div>
+                <div class="about-content reveal">
+                    <div class="eyebrow">ABOUT CYBERDOME</div>
+                    <h2>Building a Stronger and Safer <span class="gradient-text">Digital World</span></h2>
+                    <p>We turn complex cyber risks into clear, proactive protection—built around your business.</p>
+                    <div class="check-list"><span><i class="fa-solid fa-circle-check"></i> AI-Based Threat
+                            Detection</span><span><i class="fa-solid fa-circle-check"></i> End-to-End
+                            Encryption</span><span><i class="fa-solid fa-circle-check"></i> 24/7 Security
+                            Operations</span><span><i class="fa-solid fa-circle-check"></i> Proactive Risk
+                            Analysis</span></div>
+                    <a href="#contact" class="btn">Discover Our Approach <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <video class="services-background-video" autoplay muted loop playsinline preload="metadata"
+                poster="assets/cyberdome-security-visual.jpg" aria-hidden="true">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">WHAT WE PROTECT</div>
+                        <h2>Security That Works<br><span class="gradient-text">Around the Clock.</span></h2>
+                    </div>
+                    <p>Focused security for your people, data and infrastructure.</p>
+                </div>
+                <div class="service-grid">
+                    <article class="service-card reveal">
+                        <div class="service-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                        <h3>Threat Detection & Response</h3>
+                        <p>Detect threats early. Respond before business is disrupted.</p><a href="#contact" class="service-link">Explore service <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <h3>Network Security</h3>
+                        <p>Protect networks, devices and connected systems.</p><a
+                            href="#contact" class="service-link">Explore service <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>Data Protection</h3>
+                        <p>Safeguard sensitive data with encryption and access controls.</p>
+                        <a href="#contact" class="service-link">Explore service <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon"><i class="fa-solid fa-user-secret"></i></div>
+                        <h3>Security Consulting</h3>
+                        <p>Get a practical security plan from expert assessments.</p><a
+                            href="#contact" class="service-link">Explore service <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-section" id="video">
+            <div class="container">
+                <div class="video-feature reveal">
+                    <div class="video-copy">
+                        <div class="eyebrow">INSIDE CYBERDOME</div>
+                        <h2>Security, <span class="gradient-text">at a glance.</span></h2>
+                        <p>See threats, system health and response activity in one clear view.</p>
+                        <a href="#contact" class="btn">Explore the Platform <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="video-frame">
+                        <video controls autoplay muted loop playsinline preload="metadata"
+                            poster="assets/cyberdome-threat-dashboard.png"
+                            aria-label="CyberDome cybersecurity overview video">
+                            <source src="video.mp4" type="video/mp4">
+                            CyberDome overview video.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="insights">
+            <div class="container threat-section">
+                <div class="threat-copy reveal">
+                    <div class="eyebrow">INTELLIGENCE IN ACTION</div>
+                    <h2>See Risks Clearly.<br><span class="gradient-text">Act With Confidence.</span></h2>
+                    <p>See your security posture, response priorities and risks in one view.</p><a href="#contact"
+                        class="btn">Explore Security Insights <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="insight-image reveal">
+                    <img src="https://i.pinimg.com/1200x/2c/94/cb/2c94cb839f127dcc675c6f6adbe94186.jpg"
+                        alt="Security dashboard preview with global threat activity and latest alerts">
+                    <span><i class="fa-solid fa-circle" style="color:var(--green);font-size:8px"></i> Live security overview</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="solutions" id="solutions">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">OUR APPROACH</div>
+                        <h2>Protection Built for<br><span class="gradient-text">Every Layer.</span></h2>
+                    </div>
+                    <p>One connected strategy to prevent, detect and respond.</p>
+                </div>
+                <div class="solution-grid">
+                    <article class="solution reveal"><span class="solution-num">01 / PREVENT</span>
+                        <h3>Stop threats before they start.</h3>
+                        <p>Reduce risk with vulnerability checks and identity controls.</p>
+                    </article>
+                    <article class="solution reveal"><span class="solution-num">02 / DETECT</span>
+                        <h3>Spot unusual activity faster.</h3>
+                        <p>Monitor activity across your environment.</p>
+                    </article>
+                    <article class="solution reveal"><span class="solution-num">03 / RESPOND</span>
+                        <h3>Recover. Learn. Improve.</h3>
+                        <p>Limit disruption and recover with a clear response plan.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="industries">
+            <div class="container industries">
+                <div class="reveal">
+                    <div class="eyebrow">INDUSTRIES WE SECURE</div>
+                    <h2 style="font-size:clamp(35px,4vw,51px);line-height:1.12;margin:18px 0">One Mission.<br><span
+                            class="gradient-text">Every Industry.</span></h2>
+                    <p style="color:var(--muted);line-height:1.8;max-width:440px">Security tailored to your risks, operations and compliance needs.</p>
+                </div>
+                <div class="industry-list reveal">
+                    <div class="industry">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span>Banking & Finance</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Healthcare</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Retail & E-commerce</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>Manufacturing</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-cloud"></i>
+                        <span>Technology & SaaS</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>Manufacturing</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-cloud"></i>
+                        <span>Technology & SaaS</span>
+                    </div>
+                    <div class="industry">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" id="contact">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <div>
+                        <div class="eyebrow">YOUR SECURITY STARTS HERE</div>
+                        <h2>Ready to Make Your <span class="gradient-text">Digital World Safer?</span></h2>
+                        <p>Get a clear plan for your security priorities.</p>
+                    </div><a href="mailto:hello@cyberdome.com?subject=Cybersecurity%20Consultation" class="btn">Talk to
+                        a Security Expert <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#home" class="brand"><span class="brand-mark">
+                        <i class="fa-solid fa-shield-halved"></i></span> CYBERDOME</a>
+                    <p>Practical cyber protection for a connected world.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="X">
+                            <i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i></a></div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Our Services</a>
+                    <a href="#solutions">Solutions</a>
+                    <a href="#industries">Industries</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Services</h4>
+                    <a href="#services">Threat Detection</a>
+                    <a href="#services">Network Security</a>
+                    <a href="#services">Data Protection</a>
+                    <a href="#services">Security Consulting</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Security Updates</h4>
+                    <p style="color:var(--muted);font-size:13px;line-height:1.7">Practical tips to stay one step ahead.</p>
+                    <form class="newsletter" id="newsletter">
+                        <input type="email" placeholder="Your email address"required>
+                        <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright"><span>© 2026 CYBERDOME. All rights reserved.</span><span>Privacy Policy&nbsp;&nbsp; ·
+                    &nbsp;&nbsp;Terms & Conditions</span></div>
+        </div>
+    </footer>
+    <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <script>
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {navLinks.classList.toggle('open'); menuBtn.innerHTML = navLinks.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>'});
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {navLinks.classList.remove('open'); menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>'}));
+        const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('visible', entry.isIntersecting)), {threshold: .12});
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        const backTop = document.getElementById('backTop'); window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500)); backTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+        document.getElementById('newsletter').addEventListener('submit', e => {e.preventDefault(); const email = e.target.querySelector('input').value; alert('Thanks! ' + email + ' has been added to the demo newsletter list.'); e.target.reset()});
+        const rotatingPhrase = document.getElementById('rotatingPhrase');
+        const phrases = ['Safer Digital Future', 'Stronger Cyber Defense', 'Secure Digital Growth'];
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            let phraseIndex = 0;
+            setInterval(() => {
+                rotatingPhrase.classList.add('is-hidden');
+                setTimeout(() => {
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    rotatingPhrase.textContent = phrases[phraseIndex];
+                    rotatingPhrase.classList.remove('is-hidden');
+                    rotatingPhrase.classList.add('is-entering');
+                    requestAnimationFrame(() => requestAnimationFrame(() => rotatingPhrase.classList.remove('is-entering')));
+                }, 450);
+            }, 3600);
+        }
+        const sections = [...document.querySelectorAll('main section[id]')], navItems = [...document.querySelectorAll('.nav-links a')]; window.addEventListener('scroll', () => {let current = 'home'; sections.forEach(s => {if (window.scrollY >= s.offsetTop - 150) current = s.id}); navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current))});
+    </script>
+</body>
+
+</html>
